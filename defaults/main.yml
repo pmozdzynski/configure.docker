@@ -1,2 +1,2 @@
 ---
-docker_version: "{{ k8s_supported_docker_version }}"
+docker_version: 19.03.15-3.el7
