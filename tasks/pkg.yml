@@ -29,9 +29,12 @@
     gpgcheck: yes
     gpgkey: https://download.docker.com/linux/centos/gpg
 
-- name: Install docker engine (RHEL/CentOS)
+- name: Install docker packages (RHEL/CentOS)
   when: ansible_os_family == "RedHat"
   yum:
+    name: 
+      - "docker-ce-{{ redhat_docker_version }}.*"
+      - "docker-ce-cli-{{ redhat_docker_version }}.*"
     name: "docker-ce-selinux-{{ docker_selinux_version }}.*"
     state: present
 
@@ -39,7 +42,7 @@
   when: ansible_os_family == "Debian"
   apt:
     update_cache: yes
-    name: "docker-ce={{ docker_version }}*"
+    name: "docker-ce={{ debian_docker_version }}*"
     state: present
 
 - name: Hold docker version
