@@ -38,7 +38,3 @@
     with_items:
       - "{{ firewallports }}"
     when: firewallports is defined
-    notify:
-      - restart firewall
-    - name: reload dynamically
-      shell: firewall-cmd --reload
