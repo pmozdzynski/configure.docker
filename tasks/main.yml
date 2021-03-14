@@ -29,12 +29,3 @@
     state: started
     enabled: yes
   register: started_docker
-
-- name: Ensure Firewalld host-specific ports are opened
-  firewalld:
-    port: "{{ item }}"
-    permanent: true
-    state: enabled
-    with_items:
-      - "{{ firewallports }}"
-    when: firewallports is defined
