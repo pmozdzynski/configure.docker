@@ -33,7 +33,7 @@
   when: ansible_os_family == "RedHat"
   yum:
     name: 
-      - "docker-ce-cli-{{ redhat_docker_version }}.*"
+      - "docker-ce-cli"
       - "docker-ce-{{ redhat_docker_version }}.*"
       - "docker-ce-selinux-{{ docker_selinux_version }}.*"
     state: present
