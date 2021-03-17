@@ -29,3 +29,10 @@
     state: started
     enabled: yes
   register: started_docker
+
+- name: disable for now the firewalld
+  service:
+    name: firewalld
+    state: stopped
+    enabled: no
+
