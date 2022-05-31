@@ -11,16 +11,27 @@
     group: root
     mode: 0755
 
-- name: Copy Docker environment config file
-  template: src=docker.j2 dest={{ system_env_dir }}/docker
+- name: add insecure docker registry
+  template: src=daemon.json.j2 dest={{ system_env_dir }}/docker/daemon.json
+  register: insecure_docker_registry
+-
+- name: restart docker service
+  service:
+    name: docker
+    state: restarted
+  when: insecure_docker_registry.changed
 
-- name: Add any insecure registries to Docker config
-  when: insecure_docker_registry is defined and insecure_docker_registry | length > 0
-  lineinfile: dest={{ system_env_dir }}/docker regexp=^INSECURE_REGISTRY= line=INSECURE_REGISTRY="{% for reg in insecure_docker_registry %}--insecure-registry={{ reg }} {% endfor %}"
 
-- name: Add registry to Docker config
-  when: add_registry is defined and add_registry > 0
-  lineinfile: dest={{ system_env_dir }}/docker regexp=^ADD_REGISTRY= line=ADD_REGISTRY="{% for reg in add_registry %}--add-registry={{ reg }} {%endfor %}"
+      #- name: Copy Docker environment config file
+      #template: src=docker.j2 dest={{ system_env_dir }}/docker
+
+      #- name: Add any insecure registries to Docker config
+      #when: insecure_docker_registry is defined and insecure_docker_registry | length > 0
+      #lineinfile: dest={{ system_env_dir }}/docker regexp=^INSECURE_REGISTRY= line=INSECURE_REGISTRY="{% for reg in insecure_docker_registry %}--insecure-registry={{ reg }} {% endfor %}"
+
+      #- name: Add registry to Docker config
+      #when: add_registry is defined and add_registry > 0
+      #lineinfile: dest={{ system_env_dir }}/docker regexp=^ADD_REGISTRY= line=ADD_REGISTRY="{% for reg in add_registry %}--add-registry={{ reg }} {%endfor %}"
 
 - name: Enable and check Docker service
   systemd:
