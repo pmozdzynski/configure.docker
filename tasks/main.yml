@@ -16,15 +16,15 @@
     path: /etc/docker/
     state: directory
 
-- name: add insecure docker registry
-  template: src=daemon.json.j2 dest=/etc/docker/daemon.json
-  register: insecure_docker_registry
--
-- name: restart docker service
-  service:
-    name: docker
-    state: restarted
-  when: insecure_docker_registry.changed
+      #- name: add insecure docker registry
+      #template: src=daemon.json.j2 dest=/etc/docker/daemon.json
+      #register: insecure_docker_registry
+
+      #- name: restart docker service
+      #service:
+      #name: docker
+      #state: restarted
+      #when: insecure_docker_registry.changed
 
 
       #- name: Copy Docker environment config file
