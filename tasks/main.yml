@@ -11,8 +11,13 @@
     group: root
     mode: 0755
 
+- name: create docer directory with parent directories
+  file:
+    path: /etc/docker/
+    state: directory
+
 - name: add insecure docker registry
-  template: src=daemon.json.j2 dest={{ system_env_dir }}/../docker/daemon.json
+  template: src=daemon.json.j2 dest=/etc/docker/daemon.json
   register: insecure_docker_registry
 -
 - name: restart docker service
